@@ -1,0 +1,82 @@
+{% extends 'products/base.html' %} {% load static %} {% block title %}Search
+Results - ShopZone{% endblock %} {% block content %}
+<!-- Header -->
+<div class="bg-primary text-white py-4">
+	<div class="container">
+		<h1>🔍 Search Results</h1>
+		{% if query %}
+		<p class="lead">Results for "{{ query }}"</p>
+		{% else %}
+		<p class="lead">Enter a search term to find products</p>
+		{% endif %}
+	</div>
+</div>
+
+<!-- Search Form -->
+<div class="container mt-4">
+	<form method="GET" action="{% url 'products:search_products' %}" class="mb-4">
+		<div class="input-group">
+			<input
+				type="text"
+				name="q"
+				class="form-control"
+				placeholder="Search products..."
+				value="{{ query }}"
+				required
+			/>
+			<button type="submit" class="btn btn-primary">🔍 Search</button>
+		</div>
+	</form>
+</div>
+
+<!-- Search Results -->
+<div class="container my-5">
+	{% if query %} {% if products %}
+	<div class="alert alert-success">
+		Found {{ total_results }} product{{ total_results|pluralize }} matching "{{ query }}"
+	</div>
+
+	<div class="row">
+		{% for product in products %}
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div class="card h-100">
+				<div class="card-body">
+					<h5 class="card-title">{{ product.name }}</h5>
+					<p class="text-muted">{{ product.category }}</p>
+					<h4 class="text-primary">${{ product.price|floatformat:2 }}</h4>
+					<p class="card-text">{{ product.description }}</p>
+
+					{% if product.in_stock %}
+					<span class="badge bg-success">✓ In Stock</span>
+					{% else %}
+					<span class="badge bg-danger">✗ Out of Stock</span>
+					{% endif %}
+				</div>
+				<div class="card-footer">
+					<a
+						href="{% url 'products:product_detail' product.id %}"
+						class="btn btn-primary btn-sm w-100"
+					>
+						View Details
+					</a>
+				</div>
+			</div>
+		</div>
+		{% endfor %}
+	</div>
+	{% else %}
+	<div class="alert alert-warning text-center">
+		<h4>No products found for "{{ query }}"</h4>
+		<p>Try different keywords or browse all products</p>
+		<a href="{% url 'products:shop' %}" class="btn btn-primary"
+			>View All Products</a
+		>
+	</div>
+	{% endif %} {% else %}
+	<div class="alert alert-info text-center">
+		<h4>Start your search</h4>
+		<p>Enter a product name or description to find what you're looking for!</p>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

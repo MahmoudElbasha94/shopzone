@@ -1,0 +1,166 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<div class="container-fluid bg-primary text-white py-5">
+	<div class="container">
+		<h1 class="display-4">🛍️ Welcome to {{ store_name }}!</h1>
+		<p class="lead">{{ tagline }}</p>
+		<a href="{% url 'products:shop' %}" class="btn btn-light btn-lg">Shop Now</a>
+	</div>
+</div>
+
+<!-- Sale Alert (Conditional) -->
+{% if is_sale_active %}
+<div class="container mt-4">
+    <div class="alert alert-danger border-start border-5 border-danger">
+        <h2 class="alert-heading">🎉 SALE ALERT!</h2>
+        <p class="mb-0">Get {{ sale_discount }}% off on selected items! Limited time only!</p>
+    </div>
+</div>
+{% endif %}
+
+<!-- Store Statistics -->
+<div class="container my-4">
+    <div class="card bg-light">
+        <div class="card-body">
+            <h2 class="card-title">Our Store Statistics</h2>
+            <div class="row text-center mt-3">
+                <div class="col-md-4">
+                    <h3 class="text-primary">{{ total_products }}</h3>
+                    <p class="text-muted">Total Products</p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-primary">{{ categories_count }}</h3>
+                    <p class="text-muted">Categories</p>
+                </div>
+                <div class="col-md-4">
+                    <h3 class="text-primary">2025</h3>
+                    <p class="text-muted">Serving Since</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ⭐ NEW ARRIVALS SECTION ⭐ -->
+<div class="container my-5">
+    <div class="text-center mb-4">
+        <h2 class="display-6">✨ New Arrivals</h2>
+        <p class="text-muted">Check out our latest products!</p>
+    </div>
+    
+    <div class="row">
+        {% for product in new_arrivals %}
+        <div class="col-lg-3 col-md-6 mb-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <!-- NEW Badge -->
+                    <span class="badge bg-success mb-2">🆕 NEW</span>
+                    
+                    <h5 class="card-title">{{ product.name }}</h5>
+                    <p class="text-muted">{{ product.category }}</p>
+                    <h4 class="text-primary">${{ product.price|floatformat:2 }}</h4>
+                    <p class="card-text">{{ product.description }}</p>
+                    
+                    {% if product.in_stock %}
+                        <span class="badge bg-success">✓ In Stock</span>
+                    {% else %}
+                        <span class="badge bg-danger">✗ Out of Stock</span>
+                    {% endif %}
+                </div>
+                <div class="card-footer bg-transparent">
+                    <a href="{% url 'products:product_detail' product.id %}" class="btn btn-primary w-100">
+                        View Details
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <div class="text-center mt-4">
+        <a href="{% url 'products:shop' %}" class="btn btn-outline-primary btn-lg">
+            See All Products →
+        </a>
+    </div>
+</div>
+
+<!-- Why Shop With Us Section -->
+<div class="container my-5">
+	<h2 class="text-center mb-4">Why Shop With Us?</h2>
+	<div class="row">
+		<div class="col-md-4 text-center mb-3">
+			<div class="card h-100">
+				<div class="card-body">
+					<h3>🚚</h3>
+					<h5 class="card-title">Fast Shipping</h5>
+					<p class="card-text">Free delivery on orders over $50</p>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4 text-center mb-3">
+			<div class="card h-100">
+				<div class="card-body">
+					<h3>🔒</h3>
+					<h5 class="card-title">Secure Payments</h5>
+					<p class="card-text">100% secure payment processing</p>
+				</div>
+			</div>
+		</div>
+		<div class="col-md-4 text-center mb-3">
+			<div class="card h-100">
+				<div class="card-body">
+					<h3>↩️</h3>
+					<h5 class="card-title">Easy Returns</h5>
+					<p class="card-text">30-day hassle-free returns</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Popular Categories Section -->
+<div class="container my-5">
+	<h2 class="text-center mb-4">Popular Categories</h2>
+	<div class="row">
+		<div class="col-lg-3 col-md-6 mb-3">
+			<div class="card text-center">
+				<div class="card-body">
+					<h4>💻</h4>
+					<h5>Electronics</h5>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-3 col-md-6 mb-3">
+			<div class="card text-center">
+				<div class="card-body">
+					<h4>👕</h4>
+					<h5>Fashion</h5>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-3 col-md-6 mb-3">
+			<div class="card text-center">
+				<div class="card-body">
+					<h4>🏠</h4>
+					<h5>Home & Garden</h5>
+				</div>
+			</div>
+		</div>
+		<div class="col-lg-3 col-md-6 mb-3">
+			<div class="card text-center">
+				<div class="card-body">
+					<h4>📚</h4>
+					<h5>Books</h5>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="text-center mt-4">
+		<a href="{% url 'products:about' %}" class="btn btn-primary">Learn More About Us</a>
+	</div>
+</div>
+
+{% endblock %}

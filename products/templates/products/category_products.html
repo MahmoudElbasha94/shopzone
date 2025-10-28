@@ -1,0 +1,76 @@
+{% extends 'products/base.html' %} {% load static %} {% block title %}{{
+category_name }} - ShopZone{% endblock %} {% block content %}
+<!-- Header -->
+<div class="bg-info text-white py-4">
+	<div class="container">
+		<h1>📂 {{ category_name }} Products</h1>
+		<p class="lead">Browse our {{ category_name }} collection</p>
+	</div>
+</div>
+
+<!-- Breadcrumb -->
+<div class="container mt-3">
+	<nav aria-label="breadcrumb">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item">
+				<a href="{% url 'products:home' %}">Home</a>
+			</li>
+			<li class="breadcrumb-item">
+				<a href="{% url 'products:shop' %}">Shop</a>
+			</li>
+			<li class="breadcrumb-item active">{{ category_name }}</li>
+		</ol>
+	</nav>
+</div>
+
+<!-- Products Grid -->
+<div class="container my-5">
+	{% if products %}
+	<div class="row">
+		{% for product in products %}
+		<div class="col-lg-4 col-md-6 mb-4">
+			<div class="card h-100">
+				<div class="card-body">
+					<h5 class="card-title">{{ product.name }}</h5>
+					<p class="text-muted">{{ product.category }}</p>
+					<h4 class="text-primary">${{ product.price|floatformat:2 }}</h4>
+					<p class="card-text">{{ product.description }}</p>
+
+					{% if product.in_stock %}
+					<span class="badge bg-success">✓ In Stock</span>
+					{% else %}
+					<span class="badge bg-danger">✗ Out of Stock</span>
+					{% endif %}
+				</div>
+				<div class="card-footer">
+					<a
+						href="{% url 'products:product_detail' product.id %}"
+						class="btn btn-primary btn-sm w-100"
+					>
+						View Details
+					</a>
+				</div>
+			</div>
+		</div>
+		{% endfor %}
+	</div>
+
+	<div class="text-center mt-4">
+		<p class="lead">
+			Showing {{ total_products }} {{ category_name }} products
+		</p>
+		<a href="{% url 'products:shop' %}" class="btn btn-outline-primary"
+			>← View All Products</a
+		>
+	</div>
+	{% else %}
+	<div class="alert alert-warning text-center">
+		<h4>No products found in {{ category_name }} category</h4>
+		<p>Check out our other categories!</p>
+		<a href="{% url 'products:shop' %}" class="btn btn-primary"
+			>View All Products</a
+		>
+	</div>
+	{% endif %}
+</div>
+{% endblock %}

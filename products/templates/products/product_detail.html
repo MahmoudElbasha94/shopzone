@@ -1,0 +1,111 @@
+{% extends 'products/base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - ShopZone{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb Navigation -->
+<div class="container mt-3">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'products:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'products:shop' %}">Shop</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+        </ol>
+    </nav>
+</div>
+
+<!-- Product Details -->
+<div class="container my-5">
+    <div class="row">
+        <!-- Product Image Placeholder -->
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-body text-center" style="min-height: 400px; display: flex; align-items: center; justify-content: center; background: #f8f9fa;">
+                    <h1 style="font-size: 10rem;">📦</h1>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Product Information -->
+        <div class="col-md-6">
+            <h1 class="display-5">{{ product.name }}</h1>
+            
+            <!-- Category Badge -->
+            <p class="text-muted">
+                <span class="badge bg-secondary">{{ product.category }}</span>
+            </p>
+            
+            <!-- Rating -->
+            <div class="mb-3">
+                <span class="text-warning">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= product.rating %}
+                            ⭐
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </span>
+                <span class="text-muted">({{ product.rating }} / 5.0)</span>
+            </div>
+            
+            <!-- Price -->
+            <h2 class="text-primary mb-4">${{ product.price|floatformat:2 }}</h2>
+            
+            <!-- Stock Status -->
+            {% if product.in_stock %}
+                <div class="alert alert-success">
+                    <strong>✓ In Stock</strong> - {{ product.stock_quantity }} units available
+                </div>
+            {% else %}
+                <div class="alert alert-danger">
+                    <strong>✗ Out of Stock</strong> - Currently unavailable
+                </div>
+            {% endif %}
+            
+            <!-- Description -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Description</h5>
+                    <p class="card-text">{{ product.description }}</p>
+                </div>
+            </div>
+            
+            <!-- Features -->
+            <div class="card mb-4">
+                <div class="card-body">
+                    <h5 class="card-title">Key Features</h5>
+                    <ul>
+                        {% for feature in product.features %}
+                            <li>{{ feature }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Add to Cart Button -->
+            {% if product.in_stock %}
+                <form method="POST" action="{% url 'products:add_to_cart' product.id %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mb-2">
+                        🛒 Add to Cart
+                    </button>
+                </form>
+                <button class="btn btn-outline-secondary w-100">
+                    ❤️ Add to Wishlist
+                </button>
+            {% else %}
+                <button class="btn btn-secondary btn-lg w-100" disabled>
+                    Currently Unavailable
+                </button>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Back to Shop Link -->
+    <div class="mt-5">
+        <a href="{% url 'products:shop' %}" class="btn btn-outline-primary">← Back to Shop</a>
+    </div>
+</div>
+{% endblock %}
